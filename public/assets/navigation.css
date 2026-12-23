@@ -1,0 +1,36 @@
+html{scroll-padding-top:94px}
+.site-header{position:sticky;top:0;z-index:50;box-shadow:0 3px 14px #17132b08}
+.bunny{display:block;flex-shrink:0;object-fit:contain;border-radius:50%;background:var(--soft,#f0ebff);padding:2px}
+.account .bunny{background:var(--surface,white)}
+.account-panel{max-height:calc(100dvh - 90px);overflow-y:auto}
+#drawer-open{display:none;padding:0;border-radius:50%}
+#mobile-menu{position:fixed;inset:0 0 0 auto;width:min(350px,92vw);max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));border:none;border-radius:24px 0 0 24px;background:var(--surface,white);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:-10px 0 40px #150c3d20}
+#mobile-menu::backdrop{background:rgba(21,14,45,.48)}
+html:has(#mobile-menu[open]){overflow:hidden}
+#mobile-menu .bar{gap:4px;flex-wrap:nowrap}
+#mobile-menu .logo{font-size:20px;gap:7px}
+#drawer-close{font-size:26px;line-height:1;padding:0;width:42px;height:42px;background:var(--soft,#eee9ff);color:var(--soft-ink,#5231ba);flex:none}
+.drawer-identity{display:flex;align-items:center;gap:12px;margin:20px 0;padding:14px 10px;background:var(--paper);border-radius:20px;overflow-wrap:anywhere;font-size:13px;color:var(--muted,#655f79)}
+.drawer-identity strong{font-size:17px;color:var(--ink)}
+#mobile-menu nav,.drawer-account{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;overflow:visible}
+.drawer-account{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+#mobile-menu nav a,.drawer-account a,.drawer-account button{display:block;padding:12px 15px;font-size:16px;border-radius:13px;width:100%;text-align:left}
+.drawer-account a{color:var(--muted,#655f79)}
+.drawer-account .active,.drawer-account a:hover,.drawer-account button:hover{background:var(--soft,#eee9ff);color:var(--soft-ink,#5231ba)}
+.drawer-account button{color:var(--logout,#994066)}
+@media(max-width:980px){
+  html{scroll-padding-top:76px}
+  .site-header .bar{min-height:64px;padding:7px 0}
+  .site-header.signed-in .bar{justify-content:space-between;flex-wrap:nowrap;gap:8px}
+  .site-header.signed-in .logo{font-size:clamp(18px,5.6vw,24px);gap:8px}
+  .site-header nav,.site-header .account{display:none}
+  #drawer-open{display:flex}
+}
+@media(min-width:981px) and (max-width:1090px){
+  .site-header nav a{padding:9px}
+  .site-header .account b{max-width:70px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #mobile-menu[open]{animation:slide-in .2s ease-out}
+  @keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+}

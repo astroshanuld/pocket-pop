@@ -1,0 +1,4 @@
+receipt_id,date,merchant,description,category,amount,currency
+R001,2026-02-03,"Cafe, Central",Coffee,Food,8.50,MYR
+R001,2026-02-03,"Cafe, Central",Toast,Food,6.00,MYR
+R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR

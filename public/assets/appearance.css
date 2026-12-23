@@ -1,0 +1,63 @@
+:root{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#f4f0ff;--paper:#151421;--line:#403c54;--purple:#c0aaff;
+  --surface:#211f32;--muted:#c0bbd4;--control:#191827;--border:#585270;
+  --soft:#383055;--soft-ink:#deceff;--hover:#312d46;--button:#704bd1;
+  --success:#194637;--warm:#54342e;--danger:#562536;--danger-ink:#ffd4de;
+  --hero:#5836ac;--logout:#ffb5cb;--eye:#ffffff20;
+}
+@media (prefers-color-scheme:dark){
+ :root[data-theme="system"]{
+  color-scheme:dark;
+  --ink:#f4f0ff;--paper:#151421;--line:#403c54;--purple:#c0aaff;
+  --surface:#211f32;--muted:#c0bbd4;--control:#191827;--border:#585270;
+  --soft:#383055;--soft-ink:#deceff;--hover:#312d46;--button:#704bd1;
+  --success:#194637;--warm:#54342e;--danger:#562536;--danger-ink:#ffd4de;
+  --hero:#5836ac;--logout:#ffb5cb;--eye:#ffffff20;
+ }
+}
+header,.card,.picker,.account-panel,.annual tr>:first-child{background-color:var(--surface,white)}
+p,footer,.receipt span,.date,.chart em,.account-panel small,nav a,.theme-hint{color:var(--muted,#655f79)}
+nav a:hover,nav a.active,.light,.account summary,.annual tfoot,.annual tfoot tr>:first-child,.transfer{
+  background-color:var(--soft,#eee9ff);color:var(--soft-ink,#5231ba)
+}
+.date,.receipt:hover,.account-panel a:hover,.account-panel button:hover{background-color:var(--hover,#f7f5fc)}
+input,select,textarea{background-color:var(--control,#fdfcff);border-color:var(--border,#dcd7e9)}
+input::placeholder,textarea::placeholder{color:var(--muted,#726b86)}
+button:not(.plain):not(.amount-toggle),.btn:not(.light),.account summary span{background-color:var(--button,#6441cd)}
+.plain{color:var(--logout,#734b68)}
+.mint,.toast,.income,.refund{background-color:var(--success,#c6f3df);color:var(--ink)}
+.peach,.badge.expense{background-color:var(--warm,#ffdfcd)}
+.hero,.poster{background-color:var(--hero,#6742cf)}
+.amount-toggle{background-color:var(--eye,#ffffff77)}
+.hero .amount-toggle{background-color:#ffffff29}
+.error{background-color:var(--danger,#ffe1df);color:var(--danger-ink,#8d2331)}
+.chart{background:repeating-linear-gradient(0deg,transparent,transparent 37px,var(--line) 38px)}
+.item{border-color:var(--border,#dad2ed)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.theme-welcome{max-width:640px;margin:6vh auto;text-align:center}
+.theme-welcome .row{justify-content:center}
+.theme-field{margin:0;padding:0;min-width:0;border:0;text-align:left}
+.theme-field legend{font-weight:bold;font-size:21px;letter-spacing:-.65px;margin-bottom:12px;padding:0}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.theme-choice{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 7px;padding:10px;border-radius:17px;border:2px solid var(--line);cursor:pointer;font-size:15px}
+.theme-choice:has(:checked){border-color:var(--purple);background:var(--soft,#f3efff)}
+.theme-choice input{width:17px;height:17px;accent-color:var(--purple);margin:0}
+.theme-sample{grid-column:1/-1;grid-row:1;display:block;height:78px;border-radius:10px;position:relative;overflow:hidden;background:#eeeafb}
+.theme-sample:before,.theme-sample:after,.theme-sample i{content:"";position:absolute;left:9%;right:9%;border-radius:5px}
+.theme-sample:before{height:9%;top:12%;background:#fff}
+.theme-sample:after{top:30%;height:30%;background:linear-gradient(90deg,#7958d6 47%,transparent 47% 52%,#9cdcc3 52%)}
+.theme-sample i{height:22%;bottom:10%;background:#fff}
+.sample-dark{background:#161522}
+.sample-dark:before,.sample-dark i{background:#393552}
+.sample-dark:after{background:linear-gradient(90deg,#704bd1 47%,transparent 47% 52%,#27715b 52%)}
+.sample-system{background:linear-gradient(90deg,#eeeafb 50%,#161522 50%)}
+.sample-system:before,.sample-system i{background:linear-gradient(90deg,white 50%,#393552 50%)}
+.sample-system:after{background:linear-gradient(90deg,#7958d6 47%,transparent 47% 52%,#27715b 52%)}
+.theme-hint{margin-top:12px;font-size:14px}
+@media(max-width:480px){
+ .theme-options{gap:6px}
+ .theme-choice{display:flex;align-items:center;padding:6px 4px;gap:6px;font-size:13px}
+ .theme-sample{order:-1;width:100%;height:56px}
+}
