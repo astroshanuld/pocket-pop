@@ -36,7 +36,7 @@ class ReceiptImport
         $user = $request->user();
         if (!$batch || $batch['user'] !== $user->id || $batch['expires'] < time()
             || !is_string($request->token) || !hash_equals($batch['token'],$request->token) || !$batch['new']) {
-            return redirect('/receipts/import')->withErrors(['csv'=>__('This preview is unavailable. Upload your CSV again.')]);
+            return redirect()->route('receipts.import')->withErrors(['csv'=>__('This preview is unavailable. Upload your CSV again.')]);
         }
         $latest = DB::transaction(function () use ($user,$batch,$csv) {
             $user->newQuery()->lockForUpdate()->findOrFail($user->id);
@@ -56,6 +56,6 @@ class ReceiptImport
         $request->session()->forget('receipt_import');
         $count = count($batch['new']);
         $skipped = count($batch['groups']) - $count;
-        return redirect('/journal?month='.$latest)->with('ok', __(__('Imported :count. Skipped :skipped existing. Showing :month.'), ['count'=>$count.' '.__(Str::plural('receipt',$count)), 'skipped'=>$skipped,'month'=>$latest]));
+        return redirect()->route('journal',['month'=>$latest])->with('ok', __(__('Imported :count. Skipped :skipped existing. Showing :month.'), ['count'=>$count.' '.__(Str::plural('receipt',$count)), 'skipped'=>$skipped,'month'=>$latest]));
     }
 }

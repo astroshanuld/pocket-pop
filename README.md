@@ -2,6 +2,8 @@
 
 A personal Laravel 12 and MySQL expense tracker. It starts empty. Your Google Sheet stays separate. There is no bank connection, wallet balance, or spreadsheet sync.
 
+For Apache, PHP 8.4-FPM and subdirectory hosting, see the [deployment guide](DEPLOYMENT.md).
+
 ## Quick start
 
 Install 64-bit PHP 8.2.28 with PDO MySQL, BCMath, mbstring, XML, DOM, ctype, curl, fileinfo, OpenSSL and the other Laravel extensions, Composer 2, and MySQL 8. Use a fresh database. From a MySQL client run

@@ -35,7 +35,7 @@ class Account
         $user->setRememberToken(\Illuminate\Support\Str::random(60));
         $user->save();
         $request->session()->regenerate(true);
-        return redirect('/profile')->with('ok',__('Password changed. Use your new password the next time you sign in.'));
+        return redirect()->route('profile')->with('ok',__('Password changed. Use your new password the next time you sign in.'));
     }
 
     public function profile(Request $request)
@@ -57,7 +57,7 @@ class Account
     public function appearance(Request $request)
     {
         $request->user()->update($request->validate(['theme'=>'required|in:system,light,dark']));
-        return redirect('/')->with('ok',__('Appearance saved. You can change it anytime in Settings.'));
+        return redirect()->route('dashboard')->with('ok',__('Appearance saved. You can change it anytime in Settings.'));
     }
 
     public function settings(Request $request)

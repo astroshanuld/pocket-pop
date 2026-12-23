@@ -9,14 +9,14 @@ $monthly=$year.'-'.now()->format('m');
     <div><small>{{ __('January – December') }} {{ $year }}</small><h1>{{ __('Yearly report') }}</h1></div>
     <div class="row">
         <div class="picker">
-            @if($year>1000)<a href="?year={{ $year-1 }}" aria-label="{{ __('Previous year') }}">‹</a>@endif
-            <form class="row" action="/reports/year">
+            @if($year>1000)<a href="{{ route('reports.year',['year'=>$year-1]) }}" aria-label="{{ __('Previous year') }}">‹</a>@endif
+            <form class="row" action="{{ route('reports.year') }}">
                 <input aria-label="{{ __('Report year') }}" name="year" type="number" min="1000" max="9998" required value="{{ $year }}" style="width:74px">
                 <button class="plain">{{ __('Go') }}</button>
             </form>
-            @if($year<9998)<a href="?year={{ $year+1 }}" aria-label="{{ __('Next year') }}">›</a>@endif
+            @if($year<9998)<a href="{{ route('reports.year',['year'=>$year+1]) }}" aria-label="{{ __('Next year') }}">›</a>@endif
         </div>
-        <a class="btn light" href="/reports?month={{ $monthly }}">{{ __('Monthly report') }}</a>
+        <a class="btn light" href="{{ route('reports',['month'=>$monthly]) }}">{{ __('Monthly report') }}</a>
         <a class="btn" href="{{ route('reports.year.pdf',['year'=>$year]) }}" title="{{ __('Includes all amounts') }}">↓ {{ __('Download yearly PDF') }}</a>
     </div>
 </div>

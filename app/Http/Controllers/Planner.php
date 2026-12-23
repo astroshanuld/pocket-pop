@@ -100,14 +100,14 @@ class Planner
                 }
             }
         });
-        return redirect('/journal?month='.substr($data['occurred_on'],0,7))->with('ok',__('Entry saved.'));
+        return redirect()->route('journal',['month'=>substr($data['occurred_on'],0,7)])->with('ok',__('Entry saved.'));
     }
 
     public function remove(Request $r,string $id)
     {
         $entry=$r->user()->transactions()->findOrFail($id);
         $entry->delete();
-        return redirect('/journal?month='.$entry->occurred_on->format('Y-m'))->with('ok',__('Entry deleted.'));
+        return redirect()->route('journal',['month'=>$entry->occurred_on->format('Y-m')])->with('ok',__('Entry deleted.'));
     }
 
     public function plan(Request $r)
@@ -117,7 +117,7 @@ class Planner
             'budget_myr'=>'nullable|numeric|decimal:0,2|min:0|max:9999999999',
             'planned_income_myr'=>'nullable|numeric|decimal:0,2|min:0|max:9999999999']);
         $r->user()->monthlyPlans()->updateOrCreate(['month'=>$month->toDateString()],$data);
-        return redirect('/?month='.$month->format('Y-m'))->with('ok',__('Monthly plan saved.'));
+        return redirect()->route('dashboard',['month'=>$month->format('Y-m')])->with('ok',__('Monthly plan saved.'));
     }
 
     public function bill(Request $r)

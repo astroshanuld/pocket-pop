@@ -32,7 +32,7 @@ html:not([lang="{{ str_replace('_','-',app()->getLocale()) }}" ]) .account summa
 @endphp
 <header class="site-header {{ auth()->check()?'signed-in':'' }}">
 <div class="wrap bar">
-<a class="logo" href="/?month={{ $ym }}"><img src="{{ asset('favicon.svg') }}" alt="" width="36" height="36">{{ config('app.name') }}</a>
+<a class="logo" href="{{ route('dashboard',['month'=>$ym]) }}"><img src="{{ asset('favicon.svg') }}" alt="" width="36" height="36">{{ config('app.name') }}</a>
 @auth
 <nav aria-label="{{ __('Main') }}">
     @include('navigation-links')
@@ -54,7 +54,7 @@ html:not([lang="{{ str_replace('_','-',app()->getLocale()) }}" ]) .account summa
 @auth
 <dialog id="mobile-menu" aria-label="{{ __('Navigation and account') }}">
     <div class="bar">
-        <a class="logo" href="/?month={{ $ym }}"><img src="{{ asset('favicon.svg') }}" alt="" width="32" height="32">{{ config('app.name') }}</a>
+        <a class="logo" href="{{ route('dashboard',['month'=>$ym]) }}"><img src="{{ asset('favicon.svg') }}" alt="" width="32" height="32">{{ config('app.name') }}</a>
         <button type="button" class="plain" id="drawer-close" aria-label="{{ __('Close menu') }}" autofocus>×</button>
     </div>
     <div class="drawer-identity">

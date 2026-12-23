@@ -4,7 +4,7 @@
 @php $register=config('app.allow_registration') && (request()->boolean('join') || old('name')); @endphp
 <div class="welcome">
 <section class="poster"><div class="mascot"><i class="sun"></i></div><h1>{{ __('Little spends,') }}<br>{{ __('big picture.') }}</h1><p>{{ __('Keep your receipts, monthly bills and plans together.') }}</p></section>
-<form class="card stack" method="post" action="{{ $register?'/register':'/login' }}">@csrf
+<form class="card stack" method="post" action="{{ route($register ? 'register' : 'login.submit') }}">@csrf
 <h2>{{ $register?__('Create your space'):__('Welcome back!') }}</h2>
 @if($register)<label>{{ __('Name') }}<input name="name" value="{{ old('name') }}" required autocomplete="name"></label>@endif
 @if($register)
@@ -19,6 +19,6 @@
 <label>{{ __('Password') }}<input name="password" type="password" autocomplete="current-password" required></label>
 @endif
 <button>{{ $register?__('Create account'):__('Sign in') }} →</button>
-@if(config('app.allow_registration'))<a href="{{ $register?'/login':'/login?join=1' }}">{{ $register?__('Already registered? Sign in'):__('New here? Create an account') }}</a>@endif
+@if(config('app.allow_registration'))<a href="{{ route('login',$register ? [] : ['join'=>1]) }}">{{ $register?__('Already registered? Sign in'):__('New here? Create an account') }}</a>@endif
 </form></div>
 @endsection

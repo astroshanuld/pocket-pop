@@ -14,7 +14,7 @@ class GuidesTest extends TestCase
         $user=User::create(['name'=>'Alex','email'=>'alex@example.org','password'=>'Example123!']);
         $this->actingAs($user);
         $settings=$this->get('/settings')->assertOk()->assertDontSee('assets/guides.js');
-        $this->assertSame(2,substr_count($settings->getContent(),'href="/guides"'));
+        $this->assertSame(2,substr_count($settings->getContent(),'href="'.route('guides').'"'));
         $page=$this->get('/guides')->assertOk()->assertSee('Search the guides')
             ->assertSee('Download the CSV template')->assertSee('Reimbursements')
             ->assertSee('Troubleshooting')->assertSee('assets/guides.js');

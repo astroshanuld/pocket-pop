@@ -4,7 +4,7 @@
 <tbody>
 @foreach($months as $row)
 <tr>
-<td>@if($web)<a href="/reports?month={{ $row['date']->format('Y-m') }}">{{ \App\Http\Middleware\Language::date($row['date'],'F') }}</a>@else{{ \App\Http\Middleware\Language::date($row['date'],'M') }}@endif</td>
+<td>@if($web)<a href="{{ route('reports',['month'=>$row['date']->format('Y-m')]) }}">{{ \App\Http\Middleware\Language::date($row['date'],'F') }}</a>@else{{ \App\Http\Middleware\Language::date($row['date'],'M') }}@endif</td>
 @foreach($columns as $key=>$label)<td class="right">{{ number_format((float)$row[$key],2) }}</td>@endforeach
 </tr>
 @endforeach

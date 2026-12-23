@@ -3,9 +3,9 @@
 @section('content')
 <div class="bar heading">
     <h1>{{ __('Change password') }}</h1>
-    <a href="/profile">{{ __('My profile') }} →</a>
+    <a href="{{ route('profile') }}">{{ __('My profile') }} →</a>
 </div>
-<form class="card stack narrow" method="post" action="/password">
+<form class="card stack narrow" method="post" action="{{ route('password.update') }}">
     @csrf
     <label>{{ __('Current password') }}
         <input type="password" name="current_password" autocomplete="current-password" required>
@@ -19,7 +19,7 @@
     </label>
     <div class="row">
         <button>{{ __('Change password') }}</button>
-        <a class="btn light" href="/profile">{{ __('Cancel') }}</a>
+        <a class="btn light" href="{{ route('profile') }}">{{ __('Cancel') }}</a>
     </div>
 </form>
 @endsection

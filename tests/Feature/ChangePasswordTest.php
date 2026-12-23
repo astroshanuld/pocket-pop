@@ -26,7 +26,7 @@ class ChangePasswordTest extends TestCase
         $user = $this->member();
         $view = $this->actingAs($user)->get('/password')->assertOk()->assertSee('Confirm new password');
         if (getenv('REPORT_TEST')) file_put_contents(base_path('password.html'),$view->getContent());
-        $this->assertSame(2, substr_count($view->getContent(),'href="/password"'));
+        $this->assertSame(2, substr_count($view->getContent(),'href="'.route('password').'"'));
         $this->post('/password',$this->values())->assertRedirect('/profile')->assertSessionHasNoErrors();
         $this->get('/profile')->assertOk()->assertSee('Password changed.');
         $this->assertAuthenticatedAs($user);

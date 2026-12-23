@@ -1,8 +1,8 @@
 @extends('layout')
 @section('title',__('Settings'))
 @section('content')
-<div class="bar heading"><h1>{{ __('Settings') }}</h1><a href="/profile">{{ __('My profile') }} →</a></div>
-<form class="card stack narrow" method="post" action="/settings">
+<div class="bar heading"><h1>{{ __('Settings') }}</h1><a href="{{ route('profile') }}">{{ __('My profile') }} →</a></div>
+<form class="card stack narrow" method="post" action="{{ route('settings.update') }}">
     @csrf
     @include('languages')
     @include('theme-options')

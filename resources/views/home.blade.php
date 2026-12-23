@@ -7,28 +7,27 @@ $titles=['dashboard'=>'Overview','journal'=>'Journal','reports'=>'Spending repor
 @php
 $rm=fn($v)=>'RM '.number_format((float)$v,2);
 $money=fn($cur,$v)=>($cur==='MYR'?'RM ':'Rp ').number_format((float)$v,2);
-$path=$page==='dashboard'?'/':'/'.$page;
 @endphp
 <div class="bar heading">
 <div><small>{{ \App\Http\Middleware\Language::date($month,'F Y') }}</small><h1>{{ __($titles[$page]) }}</h1></div>
 <div class="row">
-<div class="picker"><a aria-label="{{ __('Previous month') }}" href="{{ $path }}?month={{ $month->subMonth()->format('Y-m') }}">‹</a>
-<form><input type="month" name="month" aria-label="{{ __('Month') }}" value="{{ $ym }}" onchange="this.form.submit()"></form>
-<a aria-label="{{ __('Next month') }}" href="{{ $path }}?month={{ $month->addMonth()->format('Y-m') }}">›</a></div>
+<div class="picker"><a aria-label="{{ __('Previous month') }}" href="{{ route($page,['month'=>$month->subMonth()->format('Y-m')]) }}">‹</a>
+<form action="{{ route($page) }}"><input type="month" name="month" aria-label="{{ __('Month') }}" value="{{ $ym }}" onchange="this.form.submit()"></form>
+<a aria-label="{{ __('Next month') }}" href="{{ route($page,['month'=>$month->addMonth()->format('Y-m')]) }}">›</a></div>
 @if($page==='reports')
 <a class="btn light" href="{{ route('reports.year',['year'=>$month->year]) }}">{{ __('Yearly report') }}</a>
 <a class="btn light" href="{{ route('reports.pdf',['month'=>$ym]) }}" title="{{ __('Download all amounts, including hidden values') }}">↓ {{ __('Download PDF') }}</a>
 @endif
 @if(in_array($page,['dashboard','journal']))
-<a class="btn light" href="/receipts/import?month={{ $ym }}">{{ __('Import CSV') }}</a>
+<a class="btn light" href="{{ route('receipts.import',['month'=>$ym]) }}">{{ __('Import CSV') }}</a>
 @endif
-<a class="btn" href="/entry?month={{ $ym }}">＋ {{ __('Add entry') }}</a>
+<a class="btn" href="{{ route('entry.form',['month'=>$ym]) }}">＋ {{ __('Add entry') }}</a>
 </div></div>
 @if($page==='dashboard' || $page==='reports')
 <section class="tiles">
 <div class="tile hero">@include('amount',['label'=>'Net spending','id'=>'net','amount'=>$net])<span>{{ __('Includes paid bills and credits') }}</span><i class="sun"></i></div>
 <div class="tile mint">@include('amount',['label'=>'Income','id'=>'income','amount'=>$sum['income']])<span>{{ __('Recorded this month') }}</span></div>
-<div class="tile peach">@include('amount',['label'=>'Bills still due','id'=>'due','amount'=>$sum['unpaid']])<a href="/bills?month={{ $ym }}">{{ __('Review bills') }} →</a></div>
+<div class="tile peach">@include('amount',['label'=>'Bills still due','id'=>'due','amount'=>$sum['unpaid']])<a href="{{ route('bills',['month'=>$ym]) }}">{{ __('Review bills') }} →</a></div>
 </section>
 <div class="split">
 <section class="card"><div class="bar"><h2>{{ __('Daily expenses') }}</h2><b>{{ $rm($sum['expense']) }}</b></div>
@@ -43,25 +42,25 @@ $path=$page==='dashboard'?'/':'/'.$page;
 <div class="empty"><i class="sun"></i><p>{{ __('Add an expense to see your daily totals.') }}</p></div>
 @endif
 </section>
-<section class="card"><div class="bar"><h2>{{ __('Budget') }}</h2><a href="/plan?month={{ $ym }}">{{ __('Edit plan') }}</a></div>
+<section class="card"><div class="bar"><h2>{{ __('Budget') }}</h2><a href="{{ route('plan',['month'=>$ym]) }}">{{ __('Edit plan') }}</a></div>
 @if($plan->budget_myr>0)
 @php $remaining=bcsub($plan->budget_myr,$sum['expense'],2); @endphp
 <h3>{{ $rm(ltrim($remaining,'-')) }}</h3>{{ $remaining < 0 ? __('over budget') : __('left for receipts') }}
 <progress aria-label="{{ __('Receipt spending') }}" max="{{ $plan->budget_myr }}" value="{{ min($plan->budget_myr,$sum['expense']) }}"></progress>
 <p>{{ $rm($sum['expense']) }} {{ __('spent on receipts out of') }} {{ $rm($plan->budget_myr) }}. {{ __('Monthly bills are excluded.') }}</p>
 @else
-<p>{{ __('Set a monthly budget for receipts. Monthly bills are excluded.') }}</p><a class="btn light" href="/plan?month={{ $ym }}">{{ __('Set my target') }}</a>
+<p>{{ __('Set a monthly budget for receipts. Monthly bills are excluded.') }}</p><a class="btn light" href="{{ route('plan',['month'=>$ym]) }}">{{ __('Set my target') }}</a>
 @endif
 </section></div>
 @endif
 @if($page==='dashboard'||$page==='journal')
 <section class="card">
 <div class="bar"><h2>{{ $page==='journal'?__('All entries'):__('Recent entries') }}</h2>
-@if($page==='dashboard')<a href="/journal?month={{ $ym }}">{{ __('See all') }} →</a>@else<input id="filter" type="search" placeholder="{{ __('Find a place or item') }}" aria-label="{{ __('Filter entries') }}">@endif</div>
+@if($page==='dashboard')<a href="{{ route('journal',['month'=>$ym]) }}">{{ __('See all') }} →</a>@else<input id="filter" type="search" placeholder="{{ __('Find a place or item') }}" aria-label="{{ __('Filter entries') }}">@endif</div>
 @forelse(($page==='journal'?$entries:$entries->take(5))->groupBy(fn($e)=>$e->occurred_on->format('d')) as $day=>$group)
 <div class="day"><div class="bar date">{{ \App\Http\Middleware\Language::date($group->first()->occurred_on,'D, j M') }} <span>{{ __('Day expenses') }} {{ $rm($daily[$day]??0) }}</span></div>
 @foreach($group as $e)
-<a class="receipt" href="/entry/{{ $e->id }}"><i class="badge {{ $e->type }}">{{ ['expense'=>'↗','income'=>'↙','refund'=>'↶','transfer'=>'⇄'][$e->type] }}</i>
+<a class="receipt" href="{{ route('entry.form',['id'=>$e->id]) }}"><i class="badge {{ $e->type }}">{{ ['expense'=>'↗','income'=>'↙','refund'=>'↶','transfer'=>'⇄'][$e->type] }}</i>
 <div><b>{{ $e->merchant }}</b>
 @foreach($e->items as $item)
 <span>{{ $item->description }} · {{ $item->category }} · {{ $money($e->currency,$item->amount) }} {{ $item->reimbursement?' · '.__('Claim').' '.__(ucfirst($item->reimbursement->status)):'' }}</span>
@@ -76,7 +75,7 @@ $path=$page==='dashboard'?'/':'/'.$page;
 @elseif($page==='bills')
 @include('bills.list')
 @elseif($page==='plan')
-<form class="card stack narrow" method="post" action="/plan">@csrf<input type="hidden" name="month" value="{{ $ym }}">
+<form class="card stack narrow" method="post" action="{{ route('plan.save') }}">@csrf<input type="hidden" name="month" value="{{ $ym }}">
 <label>{{ __('Monthly receipt budget (MYR)') }}<input name="budget_myr" type="number" min="0" step=".01" value="{{ old('budget_myr',$plan->budget_myr) }}"></label>
 <label>{{ __('Expected income (MYR)') }}<input name="planned_income_myr" type="number" min="0" step=".01" value="{{ old('planned_income_myr',$plan->planned_income_myr) }}"></label>
 <label>{{ __('Rupiah per RM 1') }}<input name="idr_per_myr" type="number" step=".0001" min="1" required value="{{ old('idr_per_myr',$rate) }}"></label>
@@ -94,7 +93,7 @@ $path=$page==='dashboard'?'/':'/'.$page;
 @if($plan->planned_income_myr!==null)<div class="bar line">{{ __('Planned income less projected spending') }}<b>{{ $rm(bcsub($plan->planned_income_myr,$forecast,2)) }}</b></div>@endif
 </section></div>
 @endif
-<footer>{{ __('Monthly conversion') }} · RM 1 = Rp {{ (float)$rate }} · <a href="/plan?month={{ $ym }}">{{ __('Change rate') }}</a></footer>
+<footer>{{ __('Monthly conversion') }} · RM 1 = Rp {{ (float)$rate }} · <a href="{{ route('plan',['month'=>$ym]) }}">{{ __('Change rate') }}</a></footer>
 @endsection
 
 

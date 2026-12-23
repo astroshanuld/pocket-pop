@@ -6,10 +6,9 @@ $rows=old('items',$entry?->items->map(fn($item)=>[
 'description'=>$item->description,'category'=>$item->category,'amount'=>$item->amount,
 'claim'=>$item->reimbursement?->status,'received_on'=>$item->reimbursement?->received_on?->format('Y-m-d')
 ])->all()??[[]]);
-$path='/entry'.($entry?'/'.$entry->id:'');
 @endphp
-<div class="bar heading"><h1>{{ $entry?__('Edit entry'):__('New entry') }}</h1><a href="/journal?month={{ $ym }}">{{ __('Cancel') }}</a></div>
-<form method="post" action="{{ $path }}" class="card stack" id="editor" data-other="{{ __('Other') }}">@csrf
+<div class="bar heading"><h1>{{ $entry?__('Edit entry'):__('New entry') }}</h1><a href="{{ route('journal',['month'=>$ym]) }}">{{ __('Cancel') }}</a></div>
+<form method="post" action="{{ route('entry.save',$entry ? ['id'=>$entry->id] : []) }}" class="card stack" id="editor" data-other="{{ __('Other') }}">@csrf
 <div class="fields">
 <label>{{ __('Date') }}<input type="date" name="occurred_on" required value="{{ old('occurred_on',$entry?->occurred_on->format('Y-m-d')??($month->isCurrentMonth()?today():$month)->format('Y-m-d')) }}"></label>
 <label>{{ __('Place or source') }}<input name="merchant" required maxlength="160" list="places" placeholder="{{ __('Corner café') }}" value="{{ old('merchant',$entry?->merchant) }}"></label>
@@ -35,5 +34,5 @@ $path='/entry'.($entry?'/'.$entry->id:'');
 <label>{{ __('Notes') }}<textarea name="notes" maxlength="2000">{{ old('notes',$entry?->notes) }}</textarea></label>
 <button>{{ __('Save entry') }} →</button>
 </form>
-@if($entry)<form action="{{ $path }}" method="post" data-question="{{ __('Delete this entry and all its items?') }}" onsubmit="return confirm(this.dataset.question)">@csrf @method('DELETE')<button class="plain">{{ __('Delete entry') }}</button></form>@endif
+@if($entry)<form action="{{ route('entry.remove',['id'=>$entry->id]) }}" method="post" data-question="{{ __('Delete this entry and all its items?') }}" onsubmit="return confirm(this.dataset.question)">@csrf @method('DELETE')<button class="plain">{{ __('Delete entry') }}</button></form>@endif
 @endsection

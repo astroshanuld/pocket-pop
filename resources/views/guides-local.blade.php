@@ -43,7 +43,7 @@
 @foreach(__('manual.0.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('dashboard') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="plan">
 <small>02</small>
@@ -51,7 +51,7 @@
 @foreach(__('manual.1.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/plan">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('plan') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="types">
 <small>03</small>
@@ -59,7 +59,7 @@
 @foreach(__('manual.2.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/entry">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('entry.form') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="journal">
 <small>04</small>
@@ -67,7 +67,7 @@
 @foreach(__('manual.3.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/journal">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('journal') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="claims">
 <small>05</small>
@@ -75,7 +75,7 @@
 @foreach(__('manual.4.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/journal">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('journal') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="bills">
 <small>06</small>
@@ -83,7 +83,7 @@
 @foreach(__('manual.5.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/bills">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('bills') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="csv">
 <small>07</small>
@@ -91,10 +91,10 @@
 @foreach(__('manual.6.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<a href="/receipt-template.csv" download>{{ __('Download the CSV template') }}</a><div class="guide-code" tabindex="0" aria-label="{{ __('CSV example') }}"><pre>receipt_id,date,merchant,description,category,amount,currency
+<a href="{{ asset('receipt-template.csv') }}" download>{{ __('Download the CSV template') }}</a><div class="guide-code" tabindex="0" aria-label="{{ __('CSV example') }}"><pre>receipt_id,date,merchant,description,category,amount,currency
 R001,2026-02-03,"Cafe, Central",Coffee,Food,8.50,MYR
 R001,2026-02-03,"Cafe, Central",Toast,Food,6.00,MYR
-R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar guide-bottom"><a class="btn light" href="/receipts/import">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar guide-bottom"><a class="btn light" href="{{ route('receipts.import') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="overview">
 <small>08</small>
@@ -102,7 +102,7 @@ R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar gui
 @foreach(__('manual.7.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('dashboard') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="reports">
 <small>09</small>
@@ -110,7 +110,7 @@ R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar gui
 @foreach(__('manual.8.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/reports">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('reports') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="account">
 <small>10</small>
@@ -118,7 +118,7 @@ R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar gui
 @foreach(__('manual.9.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/profile">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('profile') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="settings">
 <small>11</small>
@@ -126,7 +126,7 @@ R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar gui
 @foreach(__('manual.10.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/settings">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('settings') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 <section class="card chapter" tabindex="-1" id="help">
 <small>12</small>
@@ -134,6 +134,6 @@ R002,2026-02-04,Warung,Nasi goreng,Food,25000,IDR</pre></div><div class="bar gui
 @foreach(__('manual.11.topics') as $heading=>$body)
 <article><h3>{{ $heading }}</h3><p>{{ $body }}</p></article>
 @endforeach
-<div class="bar guide-bottom"><a class="btn light" href="/journal">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
+<div class="bar guide-bottom"><a class="btn light" href="{{ route('journal') }}">{{ __('Open') }} →</a><a href="#guides">{{ __('Back to top') }} ↑</a></div>
 </section>
 </div></div></div>

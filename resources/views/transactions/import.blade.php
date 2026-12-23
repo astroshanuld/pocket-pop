@@ -3,11 +3,11 @@
 @section('content')
 <div class="bar heading">
     <h1>{{ __('Import receipts') }}</h1>
-    <a href="/journal?month={{ isset($month) ? $month->format('Y-m') : substr($groups[0]['entry']['occurred_on'],0,7) }}">{{ __('Back to journal') }}</a>
+    <a href="{{ route('journal',['month'=>isset($month) ? $month->format('Y-m') : substr($groups[0]['entry']['occurred_on'],0,7)]) }}">{{ __('Back to journal') }}</a>
 </div>
 @isset($groups)
 <section class="card stack">
-    <div class="bar"><h2>{{ __('Review receipts') }}</h2><a href="/receipts/import">{{ __('Choose another file') }}</a></div>
+    <div class="bar"><h2>{{ __('Review receipts') }}</h2><a href="{{ route('receipts.import') }}">{{ __('Choose another file') }}</a></div>
     <div class="row">
         <b>{{ count($new) }} {{ __('to import') }}</b> · {{ count($groups)-count($new) }} {{ __('already in your journal') }}
         @foreach($totals as $currency=>$total)
@@ -31,7 +31,7 @@
         @endforeach
     </div>
     @if($new)
-    <form class="row" method="post" action="/receipts/import/confirm">
+    <form class="row" method="post" action="{{ route('receipts.confirm') }}">
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">
         <button>{{ __('Import') }} {{ count($new) }} {{ __(Illuminate\Support\Str::plural('receipt',count($new))) }}</button>
@@ -43,7 +43,7 @@
 </section>
 @else
 <div class="split">
-    <form class="card stack" action="/receipts/import" method="post" enctype="multipart/form-data">
+    <form class="card stack" action="{{ route('receipts.preview') }}" method="post" enctype="multipart/form-data">
         @csrf
         <h2>{{ __('Choose a CSV file') }}</h2>
         <div>{{ __('Import receipts as journal expenses. You can review every receipt before saving.') }}</div>
@@ -53,7 +53,7 @@
     </form>
     <section class="card stack">
         <h2>{{ __('Prepare your receipts') }}</h2>
-        <a class="btn light" href="/receipt-template.csv" download>{{ __('Download CSV template') }}</a>
+        <a class="btn light" href="{{ asset('receipt-template.csv') }}" download>{{ __('Download CSV template') }}</a>
         <div>{{ __('Replace the sample rows. Use one row per item and enter its full price without currency symbols or thousands separators.') }}</div>
         <div>{{ __('Use dates like') }} <b>2026-02-03</b> {{ __('and currency') }} <b>MYR</b> {{ __('or') }} <b>IDR</b>.</div>
         <div>{{ __('Repeat a receipt ID for items bought together, up to 100 per receipt. Use different IDs for separate purchases. A blank ID makes that row a separate receipt.') }}</div>
